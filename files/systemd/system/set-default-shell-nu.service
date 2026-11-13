@@ -1,0 +1,12 @@
+[Unit]
+Description=Set Nushell as the default login shell for real user accounts
+After=local-fs.target
+Before=systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/set-default-shell-nu.sh
+
+[Install]
+WantedBy=multi-user.target

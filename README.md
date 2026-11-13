@@ -22,11 +22,11 @@ A custom atomic Fedora image built with [BlueBuild](https://blue-build.org/), ba
 - goose — AI agent: Desktop (GUI) baked in from the newest upstream RPM
   at build time, CLI installed per-user at runtime
 - [uupd](https://github.com/ublue-os/uupd) — unified auto-updater for the OS image + Flatpaks, on a daily-ish timer
-- zsh, set as the default login shell for real user accounts, with the
-  [Starship prompt](https://starship.rs/) and [direnv](https://direnv.net/)'s
-  hook wired in
-- [nushell](https://www.nushell.sh/) (`nu`) — pinned upstream release, not the
-  Fedora package (Fedora is stuck at 0.99.1; see notes below)
+- [Nushell](https://www.nushell.sh/) (`nu`) — default login shell for real user
+  accounts, with the [Starship prompt](https://starship.rs/), zoxide, and
+  [direnv](https://direnv.net/)'s hook wired in; pinned upstream release,
+  not the Fedora package (Fedora is stuck at 0.99.1; see notes below)
+- zsh remains installed with its existing shell integrations
 - [atuin](https://atuin.sh/) — better shell history (SQLite-backed, searchable)
 - Steam — via Flatpak
 - Signal — via Flatpak
@@ -126,8 +126,8 @@ under the hood it's a wrapper around
   cluster --config <file>`. Rootless kind is appropriate for application and
   manifest development. Use a VM-backed cluster instead if you need privileged
   workloads, block-device mounts, or behavior matching a production node.
-- **zsh as default shell:** handled by `set-default-shell-zsh.service`
-  (a system unit, runs `/usr/bin/set-default-shell-zsh.sh` as root)
+- **Nushell as default shell:** handled by `set-default-shell-nu.service`
+  (a system unit, runs `/usr/bin/set-default-shell-nu.sh` as root)
   rather than the more commonly suggested `/etc/default/useradd` approach.
   The reason: that file only affects accounts created via the `useradd`
   command, and it's not guaranteed that Anaconda's own account-creation
@@ -136,9 +136,9 @@ under the hood it's a wrapper around
   `usermod` run directly against every real user account (UID 1000-59999)
   at boot works regardless of *how* the account got created, and needs no
   password prompt (unlike `chsh`), so it's safe to run non-interactively.
-  It's idempotent, so it costs nothing extra on later boots. One caveat:
-  like any shell change, it takes effect on next login, not the current
-  session.
+  The unit runs before login sessions are enabled and leaves accounts already
+  on `/usr/bin/nu` untouched. Like any shell change, it takes effect on next
+  login, not in an already running shell.
 - **zsh extras:** direnv, zoxide, and starship are baked into the image as
   packages (starship comes via the `atim/starship` COPR — it was dropped from
   Fedora's own repos after F36). What still has to happen per-user, at first
@@ -172,11 +172,14 @@ under the hood it's a wrapper around
     `libc`** — all already in the image, so no openssl or LDAP stack gets
     pulled in. It is not a static musl binary; a musl variant also exists
     upstream if that ever matters.
-  - **`/usr/bin/nu` is not in `/etc/shells`**, so `chsh -s /usr/bin/nu`
-    will refuse. That's deliberate — zsh stays the default via
-    `set-default-shell-zsh.service`. Install nushell as a login shell only
-    if you actually want to replace zsh, and add it to `/etc/shells` via
-    `files/system/etc/shells` first.
+  - **`/usr/bin/nu` is registered in `/etc/shells`.** The recipe appends it
+    without replacing the base image's existing shell entries. The
+    `set-default-shell-nu.service` unit selects this exact path for real user
+    accounts on every boot, including existing accounts previously using zsh.
+  - **Nushell is not POSIX-compatible.** Run Bash scripts with their Bash
+    shebang or explicitly with `bash`, not by sourcing them into nu. Nushell
+    does not load `~/.bashrc` or `~/.zshrc`; its setup uses `env.nu` and
+    `config.nu` instead.
   - **Only `nu` is installed, none of the bundled `nu_plugin_*` binaries.**
     Add them to the tar member list if you want `plugin add` targets.
   - **`nu-extras.service` wires the shell up, at login.** Two of the pieces

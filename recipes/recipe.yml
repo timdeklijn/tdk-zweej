@@ -10,8 +10,8 @@ image-version: latest
 modules:
   # ---------------------------------------------------------------------
   # Desktop session essentials
-  # zsh is made the default login shell by set-default-shell-zsh.service;
-  # direnv and starship are initialized by zsh-extras.service.
+  # Nushell is made the default login shell by set-default-shell-nu.service;
+  # nu-extras.service initializes its direnv hook, starship, and zoxide.
   # ---------------------------------------------------------------------
   - type: dnf
     repos:
@@ -194,6 +194,7 @@ modules:
         && echo 'd6d8ace4be491ed8abba4026e73b60c0470b4671d7039307e7d772282ef863da  /tmp/nu.tar.gz' | sha256sum --check
         && tar -xzf /tmp/nu.tar.gz -C /tmp nu-0.116.1-x86_64-unknown-linux-gnu/nu
         && install -Dm0755 /tmp/nu-0.116.1-x86_64-unknown-linux-gnu/nu /usr/bin/nu
+        && (grep -qxF /usr/bin/nu /etc/shells || echo /usr/bin/nu >> /etc/shells)
         && rm -rf /tmp/nu.tar.gz /tmp/nu-0.116.1-x86_64-unknown-linux-gnu
 
   # ---------------------------------------------------------------------
@@ -353,7 +354,7 @@ modules:
   # (The determinate-nix-installer.service, zed-installer.service,
   # opencode-installer.service, pi-installer.service,
   # goose-installer.service, dropbox.service,
-  # set-default-shell-zsh.service, zsh-extras.service, and nu-extras.service
+  # set-default-shell-nu.service, zsh-extras.service, and nu-extras.service
   # units live under files/systemd/{system,user}/ — the systemd module
   # below picks them up automatically and copies them into
   # /usr/lib/systemd/{system,user}/)
@@ -364,7 +365,7 @@ modules:
         - tailscaled.service
         - determinate-nix-installer.service # runs on boot, skips itself once /nix exists
         - uupd.timer # daily-ish OS image + Flatpak updates
-        - set-default-shell-zsh.service # runs every boot, no-op once already on zsh
+        - set-default-shell-nu.service # runs every boot, no-op once already on Nushell
       disabled:
         - rpm-ostreed-automatic.timer # superseded by uupd — avoid double updates
       masked:
