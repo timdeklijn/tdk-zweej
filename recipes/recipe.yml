@@ -88,11 +88,10 @@ modules:
         - sublime-merge
 
   # ---------------------------------------------------------------------
-  # Steam + Signal + Slack + Spotify + Obsidian — via Flatpak. uBlue base images already ship
-  # the system Flathub remote, so this just adds them to it (installed +
-  # updated on boot, not tied to the OS image build).
-  # Note: com.slack.Slack is community-packaged on Flathub, not published
-  # directly by Slack.
+  # Desktop apps via Flatpak. uBlue base images already ship the system
+  # Flathub remote; apps are installed and updated on boot rather than
+  # baked into the OS image. Slack and Joplin are community-packaged;
+  # OrcaSlicer recommends its Flathub package for Linux.
   # ---------------------------------------------------------------------
   - type: default-flatpaks
     configurations:
@@ -103,6 +102,8 @@ modules:
           - com.slack.Slack
           - com.spotify.Client
           - md.obsidian.Obsidian
+          - net.cozic.joplin_desktop
+          - com.orcaslicer.OrcaSlicer
 
   # ---------------------------------------------------------------------
   # VLC + Kdenlive — native RPMs, deliberately not Flatpak. Both are in

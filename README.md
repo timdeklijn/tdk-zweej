@@ -35,6 +35,9 @@ A custom atomic Fedora image built with [BlueBuild](https://blue-build.org/), ba
 - Obsidian — via Flatpak (note-taking app; Obsidian publishes no official
   RPM, and Flatpak is its only first-party Linux package besides
   Snap/AppImage)
+- [Joplin](https://joplinapp.org/) — note-taking app via Flatpak
+  (community-maintained, not officially supported by Joplin)
+- [OrcaSlicer](https://www.orcaslicer.com/) — 3D printing slicer via Flatpak
 - Zed editor, opencode, Pi, the goose CLI, and Determinate Nix — all
   installed at runtime, not baked into the image (see notes below)
 
@@ -246,6 +249,18 @@ under the hood it's a wrapper around
   Flathub as a system remote, so the `default-flatpaks` module here just
   adds Steam to it; it installs (and self-updates) on boot rather than
   being tied to OS image rebuilds.
+- **Joplin and OrcaSlicer** use the same system-wide Flathub installation
+  path as the other Flatpak apps: installed on boot after updating to the
+  rebuilt image, then updated independently of OS rebuilds. Joplin's
+  `net.cozic.joplin_desktop` package is community-maintained; upstream
+  [officially supports its AppImage instead](https://joplinapp.org/help/install/).
+  OrcaSlicer [recommends Flathub on Linux](https://www.orcaslicer.com/download/)
+  (`com.orcaslicer.OrcaSlicer`). Launch either from the KDE application menu.
+  To install them immediately on an existing system without waiting for an
+  image rebuild:
+  ```bash
+  flatpak install --system flathub net.cozic.joplin_desktop com.orcaslicer.OrcaSlicer
+  ```
 - **LibreOffice is a native RPM, chosen the same way as VLC and Kdenlive** —
   only Writer and Calc are installed, since the goal is reading/editing docx
   and xlsx files rather than a full office suite. Fedora's own repos carry it
