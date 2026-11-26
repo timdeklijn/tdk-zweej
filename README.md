@@ -17,6 +17,10 @@ A custom atomic Fedora image built with [BlueBuild](https://blue-build.org/), ba
 - 1Password (desktop app + `op` CLI)
 - Dropbox
 - Tailscale
+- Azure Virtual Desktop / Windows 365 — FreeRDP with `avd-connect`; open
+  `.rdpw` files in Dolphin or run `avd-connect file.rdpw [extra freerdp args...]`.
+  Extra flags can also be supplied through `AVD_EXTRA_ARGS`. Browser-based
+  Entra ID sign-in requires Fedora 45+ with FreeRDP 3.33.1 or newer.
 - Local Kubernetes tooling: kind, kubectl, kubectx, Helm, k9s, stern,
   kustomize, and yq; use rootless Podman as kind's provider
 - goose — AI agent: Desktop (GUI) baked in from the newest upstream RPM

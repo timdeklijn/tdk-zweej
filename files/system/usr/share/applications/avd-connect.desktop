@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Azure Virtual Desktop
+Comment=Connect to an Azure Virtual Desktop / Windows 365 resource (.rdpw)
+Exec=avd-connect %f
+Icon=preferences-desktop-remote-desktop
+Terminal=false
+NoDisplay=true
+MimeType=application/x-rdpw;
+Categories=Network;RemoteAccess;

@@ -26,6 +26,7 @@ modules:
         - zsh
         - direnv
         - zoxide
+        - freerdp
 
   # ---------------------------------------------------------------------
   # Node.js — required only by pi-installer.service (Pi's installer needs
@@ -349,6 +350,15 @@ modules:
         destination: /etc
       - source: system/usr/bin
         destination: /usr/bin
+      - source: system/usr/share/applications
+        destination: /usr/share/applications
+      - source: system/usr/share/mime/packages
+        destination: /usr/share/mime/packages
+
+  - type: script
+    snippets:
+      - "chmod 0755 /usr/bin/avd-connect"
+      - "update-mime-database /usr/share/mime"
 
   # ---------------------------------------------------------------------
   # Enable services

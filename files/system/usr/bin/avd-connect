@@ -1,0 +1,23 @@
+#!/usr/bin/bash
+# avd-connect: open an Azure Virtual Desktop / Windows 365 .rdpw file with FreeRDP.
+# Extra FreeRDP flags can be passed as arguments or via $AVD_EXTRA_ARGS.
+set -euo pipefail
+if [[ $# -lt 1 ]]; then
+    echo "usage: avd-connect <file.rdpw> [extra freerdp args...]" >&2
+    exit 2
+fi
+rdpw=$1; shift
+if [[ ! -r $rdpw ]]; then
+    echo "avd-connect: cannot read '$rdpw'" >&2
+    exit 1
+fi
+# shellcheck disable=SC2086
+exec sdl-freerdp "$rdpw" \
+    /gateway:type:arm \
+    /sec:aad \
+    /dynamic-resolution \
+    /sound \
+    /microphone \
+    +clipboard \
+    ${AVD_EXTRA_ARGS:-} \
+    "$@"
