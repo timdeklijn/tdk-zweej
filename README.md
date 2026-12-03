@@ -5,6 +5,7 @@ A custom atomic Fedora image built with [BlueBuild](https://blue-build.org/), ba
 
 **Included:**
 - KDE Plasma desktop
+- GVfs — GIO virtual filesystem support, installed as a native RPM
 - kitty terminal — native RPM from Fedora's repos
 - Sublime Text and Sublime Merge
 - VLC and Kdenlive — media player and video editor, as native RPMs rather

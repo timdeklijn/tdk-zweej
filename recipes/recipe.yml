@@ -27,6 +27,7 @@ modules:
         - direnv
         - zoxide
         - freerdp
+        - gvfs
 
   # ---------------------------------------------------------------------
   # Node.js — required only by pi-installer.service (Pi's installer needs
