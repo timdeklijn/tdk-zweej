@@ -5,6 +5,8 @@ A custom atomic Fedora image built with [BlueBuild](https://blue-build.org/), ba
 
 **Included:**
 - KDE Plasma desktop
+- Optional Sway + [Noctalia](https://docs.noctalia.dev/) Wayland session
+  (selectable alongside Plasma at the login screen; isolated for easy removal)
 - GVfs — GIO virtual filesystem support, installed as a native RPM
 - kitty terminal — native RPM from Fedora's repos
 - Sublime Text and Sublime Merge
@@ -305,6 +307,25 @@ under the hood it's a wrapper around
   image's full ffmpeg build covers the common formats; add it to the
   "Media apps" dnf module if you need something exotic.
 - **KDE Plasma:** provided by the `kinoite-main` base image.
+- **Sway + Noctalia (optional second session):** layered cleanly on top of
+  Kinoite without touching KDE Plasma. Sway registers a session entry in
+  `/usr/share/wayland-sessions/`, so Plasma Login Manager lets you pick
+  either **Plasma (Wayland)** or **Sway** at login. Everything Sway-specific
+  is isolated to the `[SWAY-ONLY]` `dnf` module in `recipes/recipe.yml`
+  (`sway`, `swaybg`, `swayidle`, `swaylock`, `noctalia`,
+  `xdg-desktop-portal-wlr`, `grim`, `slurp`, `brightnessctl`, `playerctl`)
+  plus `files/system/etc/xdg-desktop-portal/sway-portals.conf` (baked into
+  `/etc/xdg-desktop-portal/sway-portals.conf` so screen sharing and
+  screenshots route to `wlr` while file pickers use Kinoite's existing
+  `gtk` portal). Delete those two items to remove Sway + Noctalia cleanly.
+  This image intentionally does not ship a `~/.config/sway/config` or
+  global Noctalia autostart (so Noctalia never launches inside Plasma); in
+  your `~/.config/sway/config`, wire up:
+  ```sway
+  exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+  exec /usr/libexec/kf6/polkit-kde-authentication-agent-1
+  exec noctalia
+  ```
 - **Auto-updates run via `uupd`.** `kinoite-main` doesn't enable any auto-updater
   out of the box, so this recipe installs `uupd` from uBlue's own `ublue-os/packages`
   COPR (the `bling` module *looks* like the natural place for this, but it

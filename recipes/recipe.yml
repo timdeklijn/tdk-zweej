@@ -9,6 +9,35 @@ image-version: latest
 
 modules:
   # ---------------------------------------------------------------------
+  # [SWAY-ONLY] Optional Sway + Noctalia Wayland session on top of Kinoite.
+  # Keeps KDE Plasma untouched; Sway appears as an extra session in Plasma
+  # Login Manager (/usr/share/wayland-sessions/sway.desktop).
+  #
+  # Kinoite already supplies plasmalogin, PipeWire, NetworkManager,
+  # polkit-kde (/usr/libexec/kf6/polkit-kde-authentication-agent-1),
+  # wl-clipboard, xdg-desktop-portal-gtk, and the Qt6 stack (plus kitty
+  # below), so only Sway/Noctalia-specific packages live here. Noctalia is
+  # in Fedora's official repos from F44+, so no COPR/Terra repo is needed.
+  #
+  # To remove Sway + Noctalia cleanly later:
+  #   1. Delete this dnf module
+  #   2. Delete files/system/etc/xdg-desktop-portal/sway-portals.conf
+  # ---------------------------------------------------------------------
+  - type: dnf
+    install:
+      packages:
+        - sway
+        - swaybg
+        - swayidle
+        - swaylock
+        - noctalia
+        - xdg-desktop-portal-wlr
+        - grim
+        - slurp
+        - brightnessctl
+        - playerctl
+
+  # ---------------------------------------------------------------------
   # Desktop session essentials
   # Nushell is made the default login shell by set-default-shell-nu.service;
   # nu-extras.service initializes its direnv hook, starship, and zoxide.
@@ -344,6 +373,9 @@ modules:
   # special path in the base image and cannot be written by this module.
   # - rpm-ostreed.conf: turn off rpm-ostreed's own AutomaticUpdatePolicy
   #   so it doesn't race/duplicate with uupd's own staging of OS updates
+  # - xdg-desktop-portal/sway-portals.conf: [SWAY-ONLY] routes ScreenCast
+  #   and Screenshot to wlr (and everything else to gtk) in Sway sessions;
+  #   delete alongside the [SWAY-ONLY] dnf module above if removing Sway
   # ---------------------------------------------------------------------
   - type: files
     files:
