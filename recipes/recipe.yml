@@ -36,6 +36,7 @@ modules:
         - slurp
         - brightnessctl
         - playerctl
+        - wlr-randr # display config backend for Noctalia's monitor-settings plugin
 
   # ---------------------------------------------------------------------
   # Desktop session essentials

@@ -313,11 +313,15 @@ under the hood it's a wrapper around
   either **Plasma (Wayland)** or **Sway** at login. Everything Sway-specific
   is isolated to the `[SWAY-ONLY]` `dnf` module in `recipes/recipe.yml`
   (`sway`, `swaybg`, `swayidle`, `swaylock`, `noctalia`,
-  `xdg-desktop-portal-wlr`, `grim`, `slurp`, `brightnessctl`, `playerctl`)
+  `xdg-desktop-portal-wlr`, `grim`, `slurp`, `brightnessctl`, `playerctl`,
+  `wlr-randr`)
   plus `files/system/etc/xdg-desktop-portal/sway-portals.conf` (baked into
   `/etc/xdg-desktop-portal/sway-portals.conf` so screen sharing and
   screenshots route to `wlr` while file pickers use Kinoite's existing
-  `gtk` portal). Delete those two items to remove Sway + Noctalia cleanly.
+  `gtk` portal). For external displays, enable Noctalia's monitor-settings
+  plugin (`heprado/monitor-settings` in Noctalia Settings → Plugins; uses
+  `wlr-randr` plus Kinoite's existing `ddcutil`). Delete those two items to
+  remove Sway + Noctalia cleanly.
   This image intentionally does not ship a `~/.config/sway/config` or
   global Noctalia autostart (so Noctalia never launches inside Plasma); in
   your `~/.config/sway/config`, wire up:
