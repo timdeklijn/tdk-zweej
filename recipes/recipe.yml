@@ -36,7 +36,8 @@ modules:
         - slurp
         - brightnessctl
         - playerctl
-        - wlr-randr # display config backend for Noctalia's monitor-settings plugin
+        - wlr-randr # display config CLI for wlroots/Sway
+        - kanshi    # automatic monitor-profile switching on hotplug
 
   # ---------------------------------------------------------------------
   # Desktop session essentials
