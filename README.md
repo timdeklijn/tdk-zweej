@@ -318,14 +318,18 @@ under the hood it's a wrapper around
   plus `files/system/etc/xdg-desktop-portal/sway-portals.conf` (baked into
   `/etc/xdg-desktop-portal/sway-portals.conf` so screen sharing and
   screenshots route to `wlr` while file pickers use Kinoite's existing
-  `gtk` portal). External displays are managed via `kanshi` (automatic
-  hotplug profiles in `~/.config/kanshi/config`) and `wlr-randr`. Delete
-  those two items to remove Sway + Noctalia cleanly.
+  `gtk` portal) and `files/system/etc/pam.d/login` (switches `login`'s auth
+  substack from `system-auth` to `password-auth` so Noctalia's lockscreen
+  password prompt doesn't block on `pam_fprintd` while keeping Noctalia's
+  D-Bus fingerprint unlock, `sudo`, and KDE intact). External displays are
+  managed via `kanshi` (automatic hotplug profiles in
+  `~/.config/kanshi/config`) and `wlr-randr`. Delete those three items to
+  remove Sway + Noctalia cleanly.
   This image intentionally does not ship a `~/.config/sway/config` or
   global Noctalia autostart (so Noctalia never launches inside Plasma); in
   your `~/.config/sway/config`, wire up:
   ```sway
-  exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+  include /etc/sway/config.d/10-systemd-session.conf
   exec /usr/libexec/kf6/polkit-kde-authentication-agent-1
   exec noctalia
   ```

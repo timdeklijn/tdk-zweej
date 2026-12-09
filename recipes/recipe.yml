@@ -22,6 +22,7 @@ modules:
   # To remove Sway + Noctalia cleanly later:
   #   1. Delete this dnf module
   #   2. Delete files/system/etc/xdg-desktop-portal/sway-portals.conf
+  #   3. Delete files/system/etc/pam.d/login
   # ---------------------------------------------------------------------
   - type: dnf
     install:
@@ -377,6 +378,10 @@ modules:
   #   so it doesn't race/duplicate with uupd's own staging of OS updates
   # - xdg-desktop-portal/sway-portals.conf: [SWAY-ONLY] routes ScreenCast
   #   and Screenshot to wlr (and everything else to gtk) in Sway sessions;
+  #   delete alongside the [SWAY-ONLY] dnf module above if removing Sway
+  # - pam.d/login: [SWAY-ONLY] uses `password-auth` instead of `system-auth`
+  #   so Noctalia's lockscreen password prompt doesn't block on pam_fprintd
+  #   (Noctalia still handles fingerprint unlock in parallel via D-Bus);
   #   delete alongside the [SWAY-ONLY] dnf module above if removing Sway
   # ---------------------------------------------------------------------
   - type: files
