@@ -15,7 +15,9 @@ fi
 exec sdl-freerdp "$rdpw" \
     /gateway:type:arm \
     /sec:aad \
+    /size:90% \
     /dynamic-resolution \
+    -sdl-info \
     /sound \
     /microphone \
     +clipboard \
